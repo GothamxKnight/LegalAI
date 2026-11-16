@@ -1,0 +1,30 @@
+{
+  "initialization_seconds": 4.81,
+  "average_answer_seconds": 43.09,
+  "results": [
+    {
+      "question": "What is the punishment for identity theft?",
+      "time_seconds": 6.97,
+      "decision": "ACCEPT",
+      "verification_status": "SUPPORTED"
+    },
+    {
+      "question": "What is an electronic signature?",
+      "time_seconds": 54.37,
+      "decision": "ABSTAIN",
+      "verification_status": "UNSUPPORTED"
+    },
+    {
+      "question": "What is the punishment for cyber terrorism?",
+      "time_seconds": 66.97,
+      "decision": "ABSTAIN",
+      "verification_status": "UNSUPPORTED"
+    },
+    {
+      "question": "What is the punishment for cheating by personation?",
+      "time_seconds": 44.03,
+      "decision": "ACCEPT",
+      "verification_status": "SUPPORTED"
+    }
+  ]
+}

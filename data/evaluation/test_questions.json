@@ -1,0 +1,28 @@
+
+[
+  {
+    "id": "Q1",
+    "question": "What is the punishment for identity theft?",
+    "expected_sections": ["66C"]
+  },
+  {
+    "id": "Q2",
+    "question": "What is the punishment for cyber terrorism?",
+    "expected_sections": ["66F"]
+  },
+  {
+    "id": "Q3",
+    "question": "What is the legal recognition of electronic signatures?",
+    "expected_sections": ["5"]
+  },
+  {
+    "id": "Q4",
+    "question": "What is the punishment for publishing obscene material electronically?",
+    "expected_sections": ["67"]
+  },
+  {
+    "id": "Q5",
+    "question": "What is the punishment for cheating by personation using a computer resource?",
+    "expected_sections": ["66D"]
+  }
+]
