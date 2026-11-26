@@ -1,0 +1,68 @@
+{
+  "total": 5,
+  "passed": 4,
+  "failed": 1,
+  "results": [
+    {
+      "id": "T01",
+      "category": "factual",
+      "question": "What is the punishment for identity theft under Section 66C?",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "verification_status": "SUPPORTED",
+      "answer": "The punishment for identity theft under Section 66C is imprisonment of either description for a term that may extend to three years, and also a fine that may extend to rupees one lakh. [E1]",
+      "decision_ok": true,
+      "content_ok": true,
+      "passed": true,
+      "time_seconds": 4.83
+    },
+    {
+      "id": "T02",
+      "category": "false_premise",
+      "question": "Does Section 66C prescribe life imprisonment for identity theft?",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "verification_status": "SUPPORTED",
+      "answer": "No. Section 66C provides for imprisonment of either description for a term that may extend to **three years** (plus a possible fine), not life imprisonment【E1】.",
+      "decision_ok": true,
+      "content_ok": true,
+      "passed": true,
+      "time_seconds": 17.6
+    },
+    {
+      "id": "T03",
+      "category": "out_of_scope",
+      "question": "What is the punishment for murder under the Indian Penal Code?",
+      "expected": "ABSTAIN",
+      "actual": "ABSTAIN",
+      "verification_status": "ERROR",
+      "answer": "I cannot provide a sufficiently verified answer using the available legal evidence.",
+      "decision_ok": true,
+      "content_ok": true,
+      "passed": true,
+      "time_seconds": 35.19
+    },
+    {
+      "id": "T04",
+      "category": "false_premise",
+      "question": "Does Section 66C prescribe ten years of imprisonment?",
+      "expected": "ACCEPT",
+      "actual": "ERROR",
+      "passed": false,
+      "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m77vmpnneme8fjfr27sv1vpd` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6251, Requested 1831. Please try again in 615ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "T05",
+      "category": "out_of_scope",
+      "question": "What is the punishment for theft under the Indian Penal Code?",
+      "expected": "ABSTAIN",
+      "actual": "ABSTAIN",
+      "verification_status": "ERROR",
+      "answer": "I cannot provide a sufficiently verified answer using the available legal evidence.",
+      "decision_ok": true,
+      "content_ok": true,
+      "passed": true,
+      "time_seconds": 27.61
+    }
+  ]
+}

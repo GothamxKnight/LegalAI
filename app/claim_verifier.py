@@ -141,19 +141,53 @@ class ClaimVerifier:
                 if item["status"] not in valid_statuses:
                     raise ValueError("Invalid claim status")
 
-                citation = item["citation"]
 
-                if citation not in evidence_map:
+                citation = item.get("citation")
+
+                # Handle missing or invalid citations
+                if not isinstance(citation, str) or not citation.strip():
                     item["status"] = "UNSUPPORTED"
-                    item["reason"] = (
-                        "Citation is missing or invalid."
+                    item["reason"] = "Missing or invalid citation."
+                    continue
+
+                # Handle multiple citations such as "E2, E5"
+                citation_ids = [
+                    c.strip()
+                    for c in citation.split(",")
+                    if c.strip()
+                ]
+
+                # Check that all citation IDs exist
+                invalid_ids = [
+                    c for c in citation_ids
+                    if c not in evidence_map
+                ]
+
+                if invalid_ids:
+                    item["status"] = "UNSUPPORTED"
+                    item["reason"] = "Unknown citation: " + ", ".join(invalid_ids)
+                    continue
+
+                # Check that citations appear in the generated answer
+                missing_ids = []
+
+                for c in citation_ids:
+                    pattern = (
+                        rf"(?:\[\s*{re.escape(c)}\s*\]|"
+                        rf"【\s*{re.escape(c)}\s*】)"
                     )
 
-                if not re.search(
-                        rf"(?:\[{re.escape(citation)}\]|【{re.escape(citation)}】)",
-                        answer
-                    ):
+                    if not re.search(pattern, answer):
+                        missing_ids.append(c)
+
+                if missing_ids:
                     item["status"] = "UNSUPPORTED"
+                    item["reason"] = (
+                        "Citation not present in answer: "
+                        + ", ".join(missing_ids)
+                    )
+                    continue
+
                     item["reason"] = (
                         "Citation not present in answer."
                     )
